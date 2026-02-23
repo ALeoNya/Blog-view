@@ -57,3 +57,24 @@ export const udp = function(role:Role) {
         }       
     })
 }
+// 更改用户角色
+export const changeUserRole = function(userId:number,roleId:number) {
+    return request({
+        url: '/user/changeUserRole',
+        method: 'post',
+        data: {
+            userId: userId,
+            roleId: roleId
+        }
+    })
+}
+// 获取当前用户角色
+export const getNowRole = function(userId:number) {
+    return request({
+        url: '/user/getRole',
+        method: 'post',
+        data: {
+            userId: userId,
+        }
+    })
+}

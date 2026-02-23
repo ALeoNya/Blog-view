@@ -1,17 +1,17 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import  menuList  from '@/router/menuList'
+import path from 'path'
 
 let routes1 = [
   {
     name: 'layout',
-    path: '/',
+    path: '/main',
     component: () => import('../layout/index.vue'),
     children:  [
-      // 框内路由
       {
         name: 'edit',
         path: '/edit',
-        component: () => import('../views/article/editArticle.vue')
+        component: () => import('../views/car/editPage.vue')
       },
       { 
         name: '400',
@@ -31,19 +31,32 @@ let routes1 = [
     ]
   },
   {
-    name: 'test',
-    path: '/test',
+    name: 'viewtest',
+    path: '/viewtest',
     component: () => import('../views/test/test.vue')
   },
   {
-    name: 'login',
     path: '/login',
     component: () => import('../views/login.vue')
   },
   {
-    name: 'test4',
-    path: '/test4',
-    component: () => import('../views/test/test4.vue')
+    name: '文章内容',
+    path: '/display/:articleId',
+    component: () => import('../views/display_page/ArticleDisplay.vue')
+  },
+  {
+    name: '文章列表',
+    path: '/',
+    component: () => import('../views/display_page/MainDisplay.vue')
+  },
+  {
+    name: '演出',
+    path: '/lives',
+    component: () => import('../views/display_page/LivesDisplay.vue')
+  },
+  {
+    name: '游戏',
+    path: '/game',
   }
 ]
 
@@ -53,4 +66,4 @@ const router = createRouter({
   routes: routes
 })
 
-export default router
+export default router;

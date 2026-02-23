@@ -52,3 +52,74 @@ export const addResource = function(resource:Resource) {
         }
     })
 }
+
+// Admin 后台添加
+
+export const delResourceById = function(id:any) {
+    return request({
+        url: `/resource/delResourceById/${id}`,
+        method: 'post',
+        
+    })
+}
+
+export const addResourceById = function(resource:any) {
+    return request({
+        url: '/resource/addResourceById',
+        method: 'post',
+        data: {
+            id: resource.id,
+            resourceName: resource.resourceName,
+            url: resource.url,
+            requestMethod: resource.requestMethod,
+        }
+    })
+}
+
+export const udpResourceById = function(resource:Resource) {
+    return request({
+        url: '/resource/udpResourceById',
+        method: 'post',
+        data: {
+            id: resource.id,
+            resourceName: resource.resourceName,
+            url: resource.url,
+            requestMethod: resource.requestMethod,
+        }
+    })
+}
+
+export const getResourceByRoleId = function(roleId:number) {
+    return request({
+        url: `/roleResource/getResourceByRoleId/${roleId}`,
+        method: 'post',
+    })
+}
+
+export const getNoResourceByRoleId = function(roleId:number) {
+    return request({
+        url: `/roleResource/getNoResourceByRoleId/${roleId}`,
+        method: 'post',
+    })
+}
+
+export const addRoleResource = function(roleId:number,resourceId:number) {
+    return request({
+        url: "/roleResource/newRoleResource",
+        method: 'post',
+        data: {
+            roleId:roleId,
+            resourceId:resourceId
+        }
+    })
+}
+export const delRoleResource = function(roleId:number,resourceId:number) {
+    return request({
+        url: "/roleResource/killRoleResource",
+        method: 'post',
+        data: {
+            roleId:roleId,
+            resourceId:resourceId
+        }
+    })
+}

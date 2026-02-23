@@ -12,26 +12,11 @@
         </div>
         <div class="input">
         <div class="" style="font-weight:lighter;">搜索</div>
-        <el-input v-model="search" style="width: 30%;height: 35px;" size="small" placeholder="Type to search"/>
+        <el-input v-model="search" style="width: 30%;height: 35px;" size="small" placeholder="Role to search"/>
         </div>
     </div>
     <div class="page-body">
         <div class="title-block" style="font-size: large;">角色列表</div>
-        <!-- 循环列表 -->
-        <!-- <el-table
-            ref="multipleTableRef"
-            border = true
-            :data="tableData"
-            style="width: 100%"
-            @selection-change="handleSelectionChange"
-        >
-            <el-table-column type="selection" width="55" />
-            <el-table-column label="Date" width="120">
-            <template #default="scope">{{ scope.row.date }}</template>
-            </el-table-column>
-            <el-table-column property="name" label="Name" width="120" />
-            <el-table-column property="address" label="Address" show-overflow-tooltip />
-        </el-table> -->
         <el-table :data="tableData" style="width: 100%" border="true">
             <el-table-column label="Create time" prop="createTime" width="300" align="center"/>
             <el-table-column label="Role Name" prop="roleName" width="300" align="center"/>
@@ -94,7 +79,14 @@ import { selResourceByRole } from '@/apis/roleResource'
 // 数据传输对象(公共)
 const formLabelWidth = '100px'
 let addData = ref<Role>()
-let udpData = ref<Role>()
+// let udpData = ref<Role>()
+let udpData = reactive<Role>(
+  {  id: 0,
+    roleName: '',
+    isDisable: '',
+    createTime: 0
+  }
+)
 let tableData = ref([] as Role[])  //空数组tableData应该被视为ResourceDTO类型的数组
 let isOpenEdit = ref(false)
 // 数据传输接口
@@ -146,7 +138,8 @@ let checkedNum:number[] = []
 let checkedNum1 = ref([])
 
 const openEditPage = (index: number, row: Role) => {
-    udpData.value = row
+    // udpData.value = row
+    udpData = row
     checkedNum1.value = []
     // 获取树形数据对应的选中元素
     selResourceByRole(row.id).then(res => {

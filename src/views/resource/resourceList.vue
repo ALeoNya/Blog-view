@@ -6,18 +6,18 @@
     </div>
     <div class="button">
       <div style="font-weight:lighter;">功能</div>
-      <el-button style="height: 35px;" size="big" type="danger" plain width="250" @click="openAddModel()"> + 添加模块</el-button>
+      <!-- <el-button style="height: 35px;" size="big" type="danger" plain width="250" @click="openAddModel()"> + 添加模块</el-button> -->
     </div>
-    <div class="input">
+    <!-- <div class="input">
       <div class="" style="font-weight:lighter;">搜索</div>
       <el-input v-model="search" style="width: 30%;height: 35px;" size="small" placeholder="Type to search"/>
-    </div>
+    </div> -->
   </div>
 
   <div class="page-body">
     <div class="title-block" style="font-size: large;">资源列表</div>
-    <el-table :data="tableData" style="width: 100%">
-      <el-table-column type="expand">
+    <el-table :data="ResourceData" style="width: 100%">
+      <!-- <el-table-column type="expand">
         <template #default="props">
           <div m="4">
             <el-table :data="props.row.family" style="margin-left: 40px;">
@@ -28,7 +28,6 @@
               <el-table-column label="创建时间" prop="createTime" />
               <el-table-column label="操作" >
                 <template #default="scope">
-                  <!-- scope 它是一个对象，包含了当前行的数据和索引等信息 -->
                   <el-button size="small" @click="openUdpResource(scope.$index, scope.row)">Edit</el-button>
                   <el-button size="small" type="danger" @click="handleDelete(scope.$index, scope.row)">Delete</el-button>
                 </template>
@@ -36,17 +35,16 @@
             </el-table>
           </div>
         </template>
-      </el-table-column>
-      <el-table-column label="模块名称" prop="resource.resourceName" />
-      <el-table-column label="创建时间" prop="resource.createTime" />
-      <el-table-column label="操作" >
+      </el-table-column> -->
+      <el-table-column label="模块名称" prop="resourceName" />
+      <el-table-column label="创建时间" prop="createTime" />
+      <!-- <el-table-column label="操作" >
         <template #default="scope">
-          <!-- scope 它是一个对象，包含了当前行的数据和索引等信息 -->
           <el-button size="small" @click="openAddResource(scope.$index, scope.row)">Add</el-button>
           <el-button size="small" @click="openUdpModel(scope.$index, scope.row)">Edit</el-button>
           <el-button size="small" type="danger" @click="handleDelete(scope.$index, scope.row)">Delete</el-button>
         </template>
-      </el-table-column>
+      </el-table-column> -->
     </el-table>
       <!-- 分页器 -->
       <!-- <div class="example-pagination-block">
@@ -63,7 +61,7 @@
     </div>
   </div>
   <!-- 新增模块弹框 -->
-  <el-dialog v-model="isOpenAddModel" title="新增模块">
+  <!-- <el-dialog v-model="isOpenAddModel" title="新增模块">
     <el-form :model="addModelData">
       <el-form-item label="模块名称" :label-width="formLabelWidth">
         <el-input v-model="addModelData.resourceName" autocomplete="off" />
@@ -77,9 +75,9 @@
         </el-button>
       </span>
     </template>
-  </el-dialog>
+  </el-dialog> -->
   <!-- 新增资源弹框 -->
-  <el-dialog v-model="isOpenAddResource" title="新增接口信息">
+  <!-- <el-dialog v-model="isOpenAddResource" title="新增接口信息">
     <el-form :model="addResourceData">
       <el-form-item label="接口名称" :label-width="formLabelWidth">
         <el-input v-model="addResourceData.resourceName" autocomplete="off" />
@@ -88,7 +86,6 @@
         <el-input v-model="addResourceData.url" autocomplete="off" />
       </el-form-item>
       <el-form-item label="请求方式" :label-width="formLabelWidth">
-        <!-- 多选框 -->
         <el-select
           v-model="addResourceData.requestMethod"
           class="m-2"
@@ -112,10 +109,10 @@
         </el-button>
       </span>
     </template>
-  </el-dialog>
+  </el-dialog> -->
 
   <!-- 更新模块弹框 -->
-  <el-dialog v-model="isOpenUdpModel" title="更改模块信息">
+  <!-- <el-dialog v-model="isOpenUdpModel" title="更改模块信息">
     <el-form :model="Data">
       <el-form-item label="模块名称" :label-width="formLabelWidth">
         <el-input v-model="Data.resourceName" autocomplete="off" />
@@ -129,9 +126,9 @@
         </el-button>
       </span>
     </template>
-  </el-dialog>
+  </el-dialog> -->
   <!-- 更新资源弹框 -->
-  <el-dialog v-model="isOpenUdpResource" title="更改接口信息">
+  <!-- <el-dialog v-model="isOpenUdpResource" title="更改接口信息">
     <el-form :model="Data">
       <el-form-item label="接口名称" :label-width="formLabelWidth">
         <el-input v-model="Data.resourceName" autocomplete="off" />
@@ -163,7 +160,7 @@
         </el-button>
       </span>
     </template>
-  </el-dialog>
+  </el-dialog> -->
 
 </template>
 
@@ -203,136 +200,138 @@ export interface ResourceDTO {
   resource: Resource,
   family : Resource[]
 }
-let Data = reactive<Resource>({
-    id: 0,
-    resourceName: '',
-    url: '',
-    requestMethod: '',
-    isAnonymous: 0,
-    parentId: 0,
-    createTime: 0,
-    updateTime: 0
-  })
+// let Data = reactive<Resource>({
+//     id: 0,
+//     resourceName: '',
+//     url: '',
+//     requestMethod: '',
+//     isAnonymous: 0,
+//     parentId: 0,
+//     createTime: 0,
+//     updateTime: 0
+//   })
 
 // 获取后端table数据
 let tableData = ref([] as ResourceDTO[]) 
+let ResourceData = ref()
 const getTableData = () => {
   allResource().then(res => {
     console.log(res.data)
-    tableData.value = res.data
+    ResourceData.value = res.data
+    // tableData.value = res.data
   })
 }
 getTableData()
 
 // 打开模块添加框
-let isOpenAddModel = ref(false)
-let addModelData = reactive<Resource>({
-    id: 0,
-    resourceName: '',
-    url: '',
-    requestMethod: '',
-    isAnonymous: 0,
-    parentId: 0,
-    createTime: 0,
-    updateTime: 0
-})
-const openAddModel = () => {
-  isOpenAddModel.value = true
-}
-// 添加模块方法
-const addModel = () => {
-  if(localStorage.getItem('status')=='admin') {
-    // // 后端方法
-    addResource(addModelData).then(res=>{
-      // 添加到当前页面的table中
-      const newResourceDTO: ResourceDTO = {  
-        resource: res.data,  
-        family: [] 
-      };
-      tableData.value.push(newResourceDTO) 
-    })   
-    isOpenAddModel.value = false
-  }
-}
+// let isOpenAddModel = ref(false)
+// let addModelData = reactive<Resource>({
+//     id: 0,
+//     resourceName: '',
+//     url: '',
+//     requestMethod: '',
+//     isAnonymous: 0,
+//     parentId: 0,
+//     createTime: 0,
+//     updateTime: 0
+// })
+// const openAddModel = () => {
+//   isOpenAddModel.value = true
+// }
+// // 添加模块方法
+// const addModel = () => {
+//   if(localStorage.getItem('status')=='admin') {
+//     // // 后端方法
+//     addResource(addModelData).then(res=>{
+//       // 添加到当前页面的table中
+//       const newResourceDTO: ResourceDTO = {  
+//         resource: res.data,  
+//         family: [] 
+//       };
+//       tableData.value.push(newResourceDTO) 
+//     })   
+//     isOpenAddModel.value = false
+//   }
+// }
 
-// 打开资源添加框
-let isOpenAddResource = ref(false)
-let id = ref()
-let addResourceData = reactive<Resource>({
-    id: 0,
-    resourceName: '',
-    url: '',
-    requestMethod: '',
-    isAnonymous: 0,
-    parentId: 0,
-    createTime: 0,
-    updateTime: 0
-  })
-const openAddResource = (index: number, row: any) => {
-    isOpenAddResource.value = true
-    // 获取父模块的下标,id
-    addResourceData.parentId = row.resource.id
-    id.value = index
-  }
-// 添加资源方法
-const addApi = () => {
-      if(localStorage.getItem('status')=='admin') {
-        // 父模块id，接口名称，url,请求方法
-        addResource(addResourceData).then(res=>{
-          tableData.value[id.value].family.push(res.data)  // ok
-        })
-        isOpenAddResource.value = false
-      }
-    }
+// // 打开资源添加框
+// let isOpenAddResource = ref(false)
+// let id = ref()
+// let addResourceData = reactive<Resource>({
+//     id: 0,
+//     resourceName: '',
+//     url: '',
+//     requestMethod: '',
+//     isAnonymous: 0,
+//     parentId: 0,
+//     createTime: 0,
+//     updateTime: 0
+//   })
+// const openAddResource = (index: number, row: any) => {
+//     isOpenAddResource.value = true
+//     // 获取父模块的下标,id
+//     addResourceData.parentId = row.resource.id
+//     id.value = index
+//   }
+// // 添加资源方法
+// const addApi = () => {
+//       if(localStorage.getItem('status')=='admin') {
+//         // 父模块id，接口名称，url,请求方法
+//         addResource(addResourceData).then(res=>{
+//           tableData.value[id.value].family.push(res.data)  // ok
+//         })
+//         isOpenAddResource.value = false
+//       }
+//     }
 
-  // 打开模块更新框
-  let isOpenUdpModel = ref(false)
-  const openUdpModel = (index: number, row: any) => {
-    id.value = index
-    isOpenUdpModel.value = true  //展开编辑弹框
-    Data = row.resource  // 向当前Data数据对象传输当前行对象
-  }
-  // 打开资源更新框
-  let isOpenUdpResource = ref(false)
-  const openUdpResource = (index: number, row: any) => {
-    id.value = index
-    isOpenUdpResource.value = true  //展开编辑弹框
-    Data = row
-  }
-  // 模块/资源更新方法
-  const upd = () => {
-      if(localStorage.getItem('status')=='admin') {
-        // 更新方法（传入categoryName
-        updResource(Data).then(res=>{
-          // 更新列表（修改响应式数组tagData中的值
-          tableData.value[id.value - 1].resource.resourceName = Data.resourceName
-          tableData.value[id.value - 1].resource.url = Data.url
-          tableData.value[id.value - 1].resource.requestMethod = Data.requestMethod
-        })
-        isOpenUdpModel.value = false
-        isOpenUdpResource.value = false
-      } else {
-        console.log('权限不足，请联系管理员')
-      }
-    }
+//   // 打开模块更新框
+//   let isOpenUdpModel = ref(false)
+//   const openUdpModel = (index: number, row: any) => {
+//     id.value = index
+//     isOpenUdpModel.value = true  //展开编辑弹框
+//     Data = row.resource  // 向当前Data数据对象传输当前行对象
+//   }
+//   // 打开资源更新框
+//   let isOpenUdpResource = ref(false)
+//   const openUdpResource = (index: number, row: any) => {
+//     id.value = index
+//     isOpenUdpResource.value = true  //展开编辑弹框
+//     Data = row
+//   }
+//   // 模块/资源更新方法
+//   const upd = () => {
+//       if(localStorage.getItem('status')=='admin') {
+//         // 更新方法（传入categoryName
+//         updResource(Data).then(res=>{
+//           // 更新列表（修改响应式数组tagData中的值
+//           tableData.value[id.value - 1].resource.resourceName = Data.resourceName
+//           tableData.value[id.value - 1].resource.url = Data.url
+//           tableData.value[id.value - 1].resource.requestMethod = Data.requestMethod
+//         })
+//         isOpenUdpModel.value = false
+//         isOpenUdpResource.value = false
+//       } else {
+//         console.log('权限不足，请联系管理员')
+//       }
+//     }
   
-  // 删除方法(根据父ID判断是否为子节点)
-  const handleDelete = (index: number, row: any) => {
-    // 父节点删除(里面的子节点呢？)
-    if(row.parentId == 0) {
-      delResource(row).then(res=> {
-        tableData.value.splice(index, 1);
-        console.log(res.data)
-      })
-    } else {
-      // 如何获取父节点的序号？
-      delResource(row).then(res=> {
-        tableData.value[0].family.splice(index, 1);
-        console.log(res.data)
-      })
-    }
+//   // 删除方法(根据父ID判断是否为子节点)
+//   const handleDelete = (index: number, row: any) => {
+//     // 父节点删除(里面的子节点呢？)
+//     if(row.parentId == 0) {
+//       delResource(row).then(res=> {
+//         tableData.value.splice(index, 1);
+//         console.log(res.data)
+//       })
+//     } else {
+//       // 如何获取父节点的序号？
+//       delResource(row).then(res=> {
+//         tableData.value[0].family.splice(index, 1);
+//         console.log(res.data)
+//       })
+//     }
  
-  }
+//   }
   
 </script>
 

@@ -1,6 +1,6 @@
 export interface Article {
 [x: string]: any;
-    id: number,
+    // id: number,
     userId: number,
     categoryId: number,
     articleCover: string,

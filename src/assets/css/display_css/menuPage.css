@@ -1,0 +1,50 @@
+.menu_page {
+    background-color: black;
+    margin-top: 200px;
+    width: 60%;
+    height: 600px;
+    display: flex;
+    /* transform: skewX(45deg); */
+}
+.menu_option {
+  flex: 0 0 20%;       /* 固定占据 20% 宽度 */
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f19898;
+}
+
+/* 使用伪元素制作背景 */
+.menu_option::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #3498db;
+  transform: skewX(-20deg); /* 倾斜 */
+  transform-origin: bottom; /* 以底部为准倾斜 */
+  z-index: -1;              /* 确保背景在文字下方 */
+  margin-left: -20px;       /* 补偿倾斜带来的左侧缺口 */
+}
+
+.menu_show {
+  flex: 1;             /* 占据剩余的所有空间 (70%) */
+  background-color: #f1f1f1;
+}
+
+/* 1. 进入过程 和 离开过程 */
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 2. 进入前的状态 & 离开后的状态 */
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateX(30px); /* 从右侧滑入 */
+}
+
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateX(-30px); /* 向左侧消失 */
+}

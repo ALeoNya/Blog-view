@@ -9,18 +9,13 @@
       >
         <el-sub-menu v-for="item of menu" :key="item.path" :index="item.path">
           <template #title>
-            <!-- <el-icon>
-              <component :is="item.meta.icon" />
-              <Location></Location>
-            </el-icon> -->
-            <!-- <icon class="item.meta.icon"></icon> -->
+            <el-icon><component :is="item.meta.icon"></component></el-icon>
             <span>{{ item.meta.title }}</span>
           </template>
-
-            <el-menu-item v-for="child of item.children" :key="child.path" :index="child.path">
-              {{ child.meta.title }}
-            </el-menu-item>
-
+          <el-menu-item v-for="child of item.children" :key="child.path" :index="child.path">
+            <el-icon><component :is="child.meta.icon"></component></el-icon>
+            {{ child.meta.title }}
+          </el-menu-item>
         </el-sub-menu>
     </el-menu>
   </el-row>
@@ -29,12 +24,6 @@
 </template>
   
 <script lang="ts" setup>
-import {
-  Document,
-  Menu as IconMenu,
-  Location,
-  Setting,
-  } from '@element-plus/icons-vue'
   const handleOpen = (key: string, keyPath: string[]) => {
     // console.log(key, keyPath)
   }
@@ -50,7 +39,7 @@ import {
 <style scoped>
   .tac {
     width: 100%;
-    height: 100%;
+    height: 85%;
   }
 </style>
   

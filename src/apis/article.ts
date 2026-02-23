@@ -2,6 +2,14 @@ import request from "@/util/request";
 import type { Article } from '@/pojo/article'
 
 // 获取所有的文章
+export const lisTopAndFeaturedArticles = function() {
+    return request({
+        url: '/articles/topAndFeatured',
+        method: 'get'
+    })
+}
+
+// 获取所有的文章
 export const getAllArticle = function() {
     return request({
         url: '/article/allArticle',
@@ -33,7 +41,7 @@ export const save = function(article:Article) {
         url: '/article/updArticle',
         method: 'post',
         data: {
-            id: article.id,
+            id: article.id, 
             articleTitle: article.articleTitle,
             articleAbstract: article.articleAbstract,
             articleContent: article.articleContent,

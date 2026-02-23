@@ -1,0 +1,106 @@
+ .ticket-box--item {
+    /* 添加间距 */
+    margin-top: 20px; 
+    /* 增加高度宽度 */
+    height: 250px;
+    width: 900px;
+    display: flex;  
+    justify-content: space-between; /* 水平方向上的对齐方式 */  
+    align-items: center;
+    /* box-shadow:
+    1.5px 1px 0.5px rgba(0, 0, 0, 0.035),
+    4.1px 2.6px 1.4px rgba(0, 0, 0, 0.05),
+    9.9px 6.3px 3.3px rgba(0, 0, 0, 0.065),
+    33px 21px 11px rgba(0, 0, 0, 0.1);  
+    margin: 0.3vw 0.3vw 1vw 0.3vw; */
+    /* filter: drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.2)); */
+ }
+ .ticket-box {
+    display: flex;
+    align-items: center;
+    font-family: PingFangSC, sans-serif;
+    width: 100%; /* 确保父容器占满可用宽度 */
+    height: 100%;
+    position: relative; /* 若需要子元素相对定位，父容器设为relative */
+    background-color: transparent;
+}
+
+.ticket-partA {
+    width: 134px;
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-mask-image: radial-gradient(circle at 20px 20px, transparent 12px, red 12.5px);
+    -webkit-mask-position: -20px -20px;
+}
+.ticket-partA img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ticket-dashed {
+    height: 176px;
+    margin-left: -2px;
+    z-index: 1;
+    border-right: 0.2vw dashed #FFF; /* 边框宽度用vw */
+}
+
+.ticket-content {
+    background-color: rgb(207, 202, 202);
+    height: 250px; /* 与其他部分高度一致 */
+    width: calc(100% - 35px);
+    padding: 0 2vw; /* 用padding替代固定left，避免溢出 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* 若需要限制最大宽度，可加max-width: 50vw; */
+    -webkit-mask-image: radial-gradient(circle at 20px 20px, transparent 12px, red 12.5px);
+    -webkit-mask-position: -20px -20px;
+}
+
+.ticket-title {
+    display: flex;
+    margin-top: 20px;
+    align-items: center;
+    justify-content: space-between;
+}
+.ticket-name {
+    font-size: 28px;
+    font-weight: bolder;
+    max-width: 290px;
+    min-height: 61px;
+    overflow: hidden;
+    margin-bottom: -32px;
+}
+.ticket-date {
+    font-weight: lighter;
+    font-size: 1.6rem;
+    text-align: right;
+    margin-bottom: 15px;
+}
+.ticket-time {
+    font-size: 1.6rem;
+    font-weight: bolder;
+}
+.ticket-info {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+.ticket-hr {
+    height: 5px;
+    border-bottom: 1px dashed;
+    margin: 0 0 8px 0
+}
+.ticket-supp {
+    display: flex;
+    align-items: flex-end;
+}
+.ticket-venue {
+    font-size: 16px;
+    text-align: right;
+    flex-grow: 1;
+    display: inline-block;
+}

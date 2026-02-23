@@ -3,7 +3,7 @@
 <div class="all">
   <div class="page-header">
     <div class="title">
-      <div class="title-block" style="font-size: large;"><span class="aaa">文章管理</span></div>
+      <div class="title-block" style="font-size: large;"><span class="aaa">车辆管理</span></div>
     </div>
     <div class="button">
       <div style="font-weight:lighter;">功能</div>
@@ -13,10 +13,10 @@
       <div class="" style="font-weight:lighter;">搜索</div>
       <el-input v-model="search" style="width: 30%;height: 35px;" size="small" placeholder="Type to search"/>
     </div>
-  </div>
+  </div> 
   <!-- Article Table -->
   <div class="page-body">
-    <div class="title-block" style="font-size: large;">文章列表</div>
+    <div class="title-block" style="font-size: large;">车辆列表</div>
     <el-table :data="filterTableData" style="width: 100%">
       <el-table-column type="expand">
         <template #default="props">
@@ -65,7 +65,8 @@
 </template>
 
 <script lang="ts" setup>
-import { getAllArticle ,fakeDelArticle} from '@/apis/article'
+// import { getAllArticle ,fakeDelArticle} from '@/apis/article'
+import { getCarByUserId } from '@/apis/car/car';
 import { useRouter } from "vue-router"
 import { ref, computed ,} from "vue"
 import type { Article } from '@/pojo/article'
@@ -102,12 +103,13 @@ const handlePagination = function (val:any) {
 }
 
 const a = () => {
-  getAllArticle().then(res=>{
+  const userIdString = localStorage.getItem('userId');  
+  let userId: number = (localStorage.getItem('userId') as string) ? parseInt(localStorage.getItem('userId')!, 10) : null!;
+  console.log(userId)
+  getCarByUserId(userId).then(res=>{
     tableData.value = Object.values(res.data)
       console.log(tableData.value)
       paginationProps.total = tableData.value.length
-      // console.log(paginationProps.total)
-
       // 调用分页组件的事件处理函数，显示第一页的数据
       handlePagination(1);
     })
@@ -120,11 +122,10 @@ const handleEdit = (index: number, row: any) => {
   console.log(row)
   if(localStorage.getItem('status')=='admin') {
     // 使用router.push将数据推送到
-    router.push({
+    router.push({  
       path:'/edit',
       query: row  //query只接受对象
     })
-
   } else { console.log('权限不足，请联系管理员') }
 }
 

@@ -7,7 +7,7 @@ const baseURL = 'http://localhost:8080'
 
 const request = axios.create({
     baseURL,
-    timeout: 5000,
+    timeout: 50000,
 })
 
 // 给实例添加请求拦截器
